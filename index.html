@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Фокус — учебный интернет-магазин канцелярии и аксессуаров для рабочего стола.">
+  <meta property="og:title" content="Фокус — магазин для учёбы">
+  <meta property="og:description" content="Всё для продуктивной учёбы и творческой работы.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/notebook.webp">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.min.css">
+  <script defer src="js/script.min.js"></script>
+  <title>Фокус — канцелярия и аксессуары</title>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#home">фокус<span>.</span></a>
+      <nav aria-label="Основная навигация">
+        <ul class="nav"><li><a href="#catalog">Каталог</a></li><li><a href="#price">Прайс-лист</a></li><li><a href="#about">Об авторе</a></li></ul>
+      </nav>
+      <button class="button button-outline" id="theme" type="button" aria-pressed="false">Тёмная тема</button>
+      <a class="button button-primary" href="#cart">Корзина <span id="cart-count">0</span></a>
+    </div>
+  </header>
+  <main id="home">
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow">ПРОСТРАНСТВО ДЛЯ ИДЕЙ</p>
+        <h1>Собери свой<br>рабочий день.</h1>
+        <p class="hero-text">Канцелярия и аксессуары, которые помогают учиться, планировать и создавать новое.</p>
+        <a class="button button-primary" href="#catalog">Смотреть каталог →</a>
+      </div>
+      <div class="hero-image"><img src="assets/images/notebook.webp" alt="Блокнот в оливковом цвете" width="437" height="437"></div>
+    </section>
+    <section class="container section" id="catalog">
+      <div class="section-title"><div><p class="eyebrow">ВЫБИРАЙ СВОЁ</p><h2>Каталог товаров</h2></div><p id="results" role="status"></p></div>
+      <div class="filters">
+        <div class="filter-group" aria-label="Категории товаров">
+          <button type="button" class="chip selected" data-category="all" aria-pressed="true">Все</button>
+          <button type="button" class="chip" data-category="Бумага" aria-pressed="false">Бумага</button>
+          <button type="button" class="chip" data-category="Письмо" aria-pressed="false">Письмо</button>
+          <button type="button" class="chip" data-category="Аксессуары" aria-pressed="false">Аксессуары</button>
+        </div>
+        <label class="search">Поиск <input id="search" type="search" placeholder="Например, блокнот"></label>
+      </div>
+      <div id="products" class="products"></div>
+    </section>
+    <section class="container section" id="price">
+      <div class="section-title"><div><p class="eyebrow">СРАВНИТЕ ТОВАРЫ</p><h2>Прайс-лист</h2></div><button id="sort-price" class="button button-outline" type="button">Цена ↑</button></div>
+      <div class="table-wrap" tabindex="0" aria-label="Таблица товаров с горизонтальной прокруткой">
+        <table>
+          <caption>Ассортимент магазина, 8 товаров</caption>
+          <colgroup><col></colgroup><colgroup span="2"></colgroup><colgroup span="3"></colgroup>
+          <thead><tr><th rowspan="2" scope="col">№</th><th colspan="2" scope="colgroup">Товар</th><th rowspan="2" scope="col">Цена, ₽</th><th rowspan="2" scope="col">Наличие</th><th rowspan="2" scope="col">Действие</th></tr>
+          <tr><th scope="col">Название</th><th scope="col">Категория</th></tr></thead>
+          <tbody id="price-rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="container section" id="cart">
+      <div class="section-title"><div><p class="eyebrow">ТВОЙ ВЫБОР</p><h2>Корзина</h2></div></div>
+      <div class="cart-panel">
+        <p id="empty-cart">Корзина пока пуста. Добавь товары из каталога.</p>
+        <ul class="cart-list" id="cart-items"></ul>
+        <p class="total">Итого <strong id="cart-total">0 ₽</strong></p>
+        <p class="feedback" id="cart-message" role="status"></p>
+        <a href="#order" class="button button-primary">Перейти к оформлению</a>
+      </div>
+    </section>
+    <section class="container section" id="order">
+      <div class="section-title"><div><p class="eyebrow">ПОСЛЕДНИЙ ШАГ</p><h2>Оформление заказа</h2></div></div>
+      <form id="order-form" class="order-form" novalidate>
+        <div class="form-grid">
+          <label for="name">Имя <input id="name" name="name" type="text" required placeholder="Александр" minlength="2"></label>
+          <label for="email">Электронная почта <input id="email" name="email" type="email" required placeholder="name@example.com"></label>
+          <label for="day">Доставка через (дней) <input id="day" name="day" type="number" min="1" max="14" value="3" required></label>
+          <label for="city">Город <select id="city" name="city" required><option value="">Выбери город</option><option>Москва</option><option>Санкт-Петербург</option><option>Другой город</option></select></label>
+        </div>
+        <fieldset><legend>Способ получения</legend>
+          <label><input name="delivery" type="radio" value="pickup" required checked> Самовывоз</label>
+          <label><input name="delivery" type="radio" value="courier"> Курьер</label>
+        </fieldset>
+        <label for="comment">Комментарий <textarea id="comment" name="comment" rows="3" placeholder="Пожелания к заказу"></textarea></label>
+        <label class="consent"><input id="consent" type="checkbox" required> Подтверждаю оформление учебного заказа</label>
+        <p id="form-message" role="status" class="feedback"></p>
+        <button id="submit-order" class="button button-primary" type="submit" disabled>Оформить заказ</button>
+        <small>Демонстрационная форма. Оплата и реальная доставка отсутствуют.</small>
+      </form>
+    </section>
+    <section class="container section about" id="about">
+      <div><p class="eyebrow">АВТОР ПРОЕКТА</p><h2>Саченко Александр Алексеевич</h2><p>Москва. Увлекаюсь боксом, футболом, математикой и программированием.</p><p>Проект «Фокус» разработан в рамках итоговой практики по дисциплине «Вёрстка WEB-страниц».</p><p>Группа и номер в списке: . Любимые предметы: Вёерстка Web-страниц, Алгоритмы и структуры данных.</p></div>
+      <div class="avatar"><img src="assets/images/avatar.jpeg" alt="Временный аватар автора" width="180" height="180"><p>Александр Саченко</p></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><a class="brand" href="#home">фокус<span>.</span></a><p>© 2026 Александр Саченко · Учебный проект</p><a href="#home">Наверх ↑</a></div></footer>
+</body>
+</html>
+ф
