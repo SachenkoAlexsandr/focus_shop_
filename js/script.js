@@ -6,7 +6,8 @@ const products = [
   { id: 5, name: "Стакан для ручек", category: "Аксессуары", price: 690, stock: 10, image: "cup", alt: "Зелёный керамический стакан" },
   { id: 6, name: "Набор стикеров", category: "Бумага", price: 290, stock: 25, image: "notes", alt: "Три пастельных блока стикеров" },
   { id: 7, name: "Шоппер Linen", category: "Аксессуары", price: 990, stock: 8, image: "tote", alt: "Льняная сумка с ручками" },
-  { id: 8, name: "Линеры Trio", category: "Письмо", price: 450, stock: 18, image: "liners", alt: "Три тонких ручки зелёного и бежевого цветов" }
+  { id: 8, name: "Линеры Trio", category: "Письмо", price: 450, stock: 18, image: "liners", alt: "Три тонких ручки зелёного и бежевого цветов" },
+  { id: 9, name: "Корректор", category: "Письмо", price: 150, stock: 10, image: "korrector", alt: "Фото корректора" }
 ];
 const catalog = document.querySelector("#products");
 const rows = document.querySelector("#price-rows");
